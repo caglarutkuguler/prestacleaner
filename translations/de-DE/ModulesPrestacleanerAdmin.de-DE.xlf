@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesPrestacleanerAdmin.xlf" source-language="en-US" target-language="de-DE" datatype="plaintext">
+    <body>
+      <trans-unit id="33cd77ccda246e101aea31e4f3d5de07">
+        <source>Database Cleaner - Safe Cleanup, Backup &amp; Scheduler</source>
+        <target>Datenbank-Bereinigung - Sichere Bereinigung, Sicherung &amp; Zeitplaner</target>
+      </trans-unit>
+      <trans-unit id="1c59b53dccffefde22f71cfe77e97825">
+        <source>Safely remove orphan database rows, reset your catalog or orders, and keep your store lean - with automatic backups, a dry-run preview, scheduled maintenance and a one-glance health score.</source>
+        <target>Entfernen Sie verwaiste Datenbankzeilen sicher, setzen Sie Ihren Katalog oder Ihre Bestellungen zurück und halten Sie Ihren Shop schlank - mit automatischen Sicherungen, einer Probelauf-Vorschau, geplanter Wartung und einem Gesundheitswert auf einen Blick.</target>
+      </trans-unit>
+      <trans-unit id="3e8a4b6f51ff23e643a3f53843c02ec9">
+        <source>Are you sure you want to uninstall? Your saved settings will be removed; any backup files already on disk are kept untouched.</source>
+        <target>Möchten Sie das Modul wirklich deinstallieren? Ihre gespeicherten Einstellungen werden entfernt; bereits auf dem Datenträger vorhandene Sicherungsdateien bleiben unberührt.</target>
+      </trans-unit>
+      <trans-unit id="4b1abb23345ed79418ae311fc45ce924">
+        <source>Store health</source>
+        <target>Shop-Gesundheit</target>
+      </trans-unit>
+      <trans-unit id="c3bf447eabe632720a3aa1a7ce401274">
+        <source>Open</source>
+        <target>Öffnen</target>
+      </trans-unit>
+      <trans-unit id="715960119a172f6359f28d01568a29e1">
+        <source>Data from the %s module.</source>
+        <target>Daten aus dem Modul %s.</target>
+      </trans-unit>
+      <trans-unit id="6153ab8378f178b28b149d63aba292bd">
+        <source>A new scheduled-cleaning URL was generated because the previous secret used a weak generator. Update it wherever your old one was configured.</source>
+        <target>Es wurde eine neue URL für die geplante Bereinigung erzeugt, da der bisherige Schlüssel mit einem schwachen Generator erstellt wurde. Aktualisieren Sie sie überall, wo die alte URL eingetragen war.</target>
+      </trans-unit>
+      <trans-unit id="e84c6595e849214a70b35ed8f95d7d16">
+        <source>Check &amp; fix</source>
+        <target>Prüfen &amp; reparieren</target>
+      </trans-unit>
+      <trans-unit id="f91e75aae6a7fd591a4701fb8d5f73ac">
+        <source>Scans core tables for rows that point at something already deleted (a product, an order, a language...) and removes only those orphan rows. Safe to run any time.</source>
+        <target>Durchsucht die Kerntabellen nach Zeilen, die auf etwas bereits Gelöschtes verweisen (ein Produkt, eine Bestellung, eine Sprache ...), und entfernt nur diese verwaisten Zeilen. Kann jederzeit gefahrlos ausgeführt werden.</target>
+      </trans-unit>
+      <trans-unit id="bd2c2b38fd75b141b9f8e77180e233f9">
+        <source>Clean &amp; optimize</source>
+        <target>Bereinigen &amp; optimieren</target>
+      </trans-unit>
+      <trans-unit id="5829bf9cf4a8324de94db5b727d4c8df">
+        <source>Removes abandoned carts older than a month with no order, expired or exhausted cart rules, and re-numbers admin menu positions. Safe to run any time.</source>
+        <target>Entfernt verlassene Warenkörbe ohne Bestellung, die älter als ein Monat sind, abgelaufene oder ausgeschöpfte Warenkorb-Regeln und nummeriert die Positionen der Admin-Menüs neu. Kann jederzeit gefahrlos ausgeführt werden.</target>
+      </trans-unit>
+      <trans-unit id="e3b37f2981c0cada179e365de347550c">
+        <source>Reset the catalog</source>
+        <target>Katalog zurücksetzen</target>
+      </trans-unit>
+      <trans-unit id="271a3a972cf70d671204582b1d54d943">
+        <source>Permanently deletes every product, category (except the root/home category), attribute, feature, manufacturer, supplier, and their images. There is no undo beyond the backup created below.</source>
+        <target>Löscht endgültig alle Produkte, Kategorien (außer der Start-/Hauptkategorie), Attribute, Merkmale, Hersteller, Lieferanten und deren Bilder. Es gibt kein Zurück außer über die unten erstellte Sicherung.</target>
+      </trans-unit>
+      <trans-unit id="edd0bdadb4632dbb34759192a19a3472">
+        <source>Reset orders &amp; customers</source>
+        <target>Bestellungen &amp; Kunden zurücksetzen</target>
+      </trans-unit>
+      <trans-unit id="2f45bc54f4e6e74d6fe060a61fbac522">
+        <source>Permanently deletes every customer, cart, order, connection log and customer message. There is no undo beyond the backup created below. To remove only a few specific orders, use &quot;Delete selected orders&quot; below instead.</source>
+        <target>Löscht endgültig alle Kunden, Warenkörbe, Bestellungen, Verbindungsprotokolle und Kundennachrichten. Es gibt kein Zurück außer über die unten erstellte Sicherung. Um nur einzelne Bestellungen zu entfernen, verwenden Sie stattdessen unten „Ausgewählte Bestellungen löschen“.</target>
+      </trans-unit>
+      <trans-unit id="abad4dee59fe096b037ec700626e6769">
+        <source>The scheduled-cleaning interval must be a whole number of days between 1 and 365. Nothing was saved.</source>
+        <target>Das Intervall der geplanten Bereinigung muss eine ganze Zahl von Tagen zwischen 1 und 365 sein. Es wurde nichts gespeichert.</target>
+      </trans-unit>
+      <trans-unit id="b6f0e337e949c7d843d026a0b3da22b0">
+        <source>The backup retention must be a whole number of days between 0 and 365. Nothing was saved.</source>
+        <target>Die Aufbewahrungsdauer der Sicherungen muss eine ganze Zahl von Tagen zwischen 0 und 365 sein. Es wurde nichts gespeichert.</target>
+      </trans-unit>
+      <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
+        <source>Settings saved.</source>
+        <target>Einstellungen gespeichert.</target>
+      </trans-unit>
+      <trans-unit id="46159ad6e87af8d8cd6bd44ba51c2cfb">
+        <source>%d old backup file(s) past the retention period were also removed.</source>
+        <target>%d alte Sicherungsdatei(en) nach Ablauf der Aufbewahrungsfrist wurden ebenfalls entfernt.</target>
+      </trans-unit>
+      <trans-unit id="edadc2dfa1bc1d49d228af654046ab62">
+        <source>A new scheduled-cleaning URL was generated below. Update it wherever your old one was configured.</source>
+        <target>Unten wurde eine neue URL für die geplante Bereinigung erzeugt. Aktualisieren Sie sie überall, wo die alte URL eingetragen war.</target>
+      </trans-unit>
+      <trans-unit id="be6731cfbed017affe7b989271742f28">
+        <source>Backup file deleted.</source>
+        <target>Sicherungsdatei gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="fbf090567cb3326d2e11d839176a5604">
+        <source>That backup file could not be found or deleted.</source>
+        <target>Diese Sicherungsdatei wurde nicht gefunden oder konnte nicht gelöscht werden.</target>
+      </trans-unit>
+      <trans-unit id="d6fade549309c0ba81c5805da2b794d9">
+        <source>Preview complete: nothing would change.</source>
+        <target>Vorschau abgeschlossen: Es würde sich nichts ändern.</target>
+      </trans-unit>
+      <trans-unit id="d17d1b8f0ff3c013373559789f544b73">
+        <source>Preview complete: %d row(s) across %d table(s) would be affected. Nothing has been changed yet - see the details below.</source>
+        <target>Vorschau abgeschlossen: %d Zeile(n) in %d Tabelle(n) wären betroffen. Es wurde noch nichts geändert - Details siehe unten.</target>
+      </trans-unit>
+      <trans-unit id="0fea364d4d623f75dff1f0a4cb986004">
+        <source>Preview complete: %d orphaned customization(s) and %d phantom cart line(s) with cart id 0 found. Nothing has been changed yet.</source>
+        <target>Vorschau abgeschlossen: %d verwaiste Personalisierung(en) und %d Phantom-Warenkorbzeile(n) mit Warenkorb-ID 0 gefunden. Es wurde noch nichts geändert.</target>
+      </trans-unit>
+      <trans-unit id="dead16b6489b29fe19cb9306011daeae">
+        <source>%d customization(s) in a cart that already has an order will be left alone - see below.</source>
+        <target>%d Personalisierung(en) in einem Warenkorb, zu dem bereits eine Bestellung existiert, bleiben unverändert - siehe unten.</target>
+      </trans-unit>
+      <trans-unit id="4223bc3d0972bb3ba5107ff0e15f1991">
+        <source>The cleanup hit a database error and was rolled back - nothing was deleted. The error is in Advanced Parameters &gt; Logs.</source>
+        <target>Bei der Bereinigung ist ein Datenbankfehler aufgetreten und sie wurde zurückgesetzt - es wurde nichts gelöscht. Der Fehler steht unter Erweiterte Einstellungen &gt; Protokolle.</target>
+      </trans-unit>
+      <trans-unit id="c4f632d3f26eb74dad989d17e5bcf80d">
+        <source>Done - %d orphaned customization(s) and %d phantom cart line(s) with cart id 0 removed.</source>
+        <target>Fertig - %d verwaiste Personalisierung(en) und %d Phantom-Warenkorbzeile(n) mit Warenkorb-ID 0 entfernt.</target>
+      </trans-unit>
+      <trans-unit id="6bf323212d7b06e3e306dc63732b36bc">
+        <source>A backup was saved as %s (Advanced Parameters &gt; DB Backup).</source>
+        <target>Eine Sicherung wurde als %s gespeichert (Erweiterte Einstellungen &gt; DB-Sicherung).</target>
+      </trans-unit>
+      <trans-unit id="465d904e00e38f877cff8d967b1d10d6">
+        <source>The backup could not be created - please check disk space and permissions.</source>
+        <target>Die Sicherung konnte nicht erstellt werden - bitte prüfen Sie Speicherplatz und Berechtigungen.</target>
+      </trans-unit>
+      <trans-unit id="32745de6a1e30c31f5fa7b37ce7f6393">
+        <source>%d customization(s) in carts that have an order were skipped - see below.</source>
+        <target>%d Personalisierung(en) in Warenkörben mit Bestellung wurden übersprungen - siehe unten.</target>
+      </trans-unit>
+      <trans-unit id="e34180dbee36e8001233c4b622c8eb1e">
+        <source>Done - nothing needed to be changed.</source>
+        <target>Fertig - es musste nichts geändert werden.</target>
+      </trans-unit>
+      <trans-unit id="7e3698313bcb30a61b5757b3d6b44b5f">
+        <source>Done - %d row(s) fixed across %d table(s).</source>
+        <target>Fertig - %d Zeile(n) in %d Tabelle(n) repariert.</target>
+      </trans-unit>
+      <trans-unit id="d773c9d7b3190e5c8cddb1104f04baa2">
+        <source>You must type &quot;%s&quot; exactly to confirm. Nothing was deleted.</source>
+        <target>Sie müssen zur Bestätigung genau „%s“ eingeben. Es wurde nichts gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="80f61f316a6f04ef2877852e043616f4">
+        <source>The catalog has been reset.</source>
+        <target>Der Katalog wurde zurückgesetzt.</target>
+      </trans-unit>
+      <trans-unit id="02b76a621d9aff9f1f6349b68427c4fd">
+        <source>Orders and customers have been reset.</source>
+        <target>Bestellungen und Kunden wurden zurückgesetzt.</target>
+      </trans-unit>
+      <trans-unit id="a82d9278b469b312556548fb29a74e3c">
+        <source>A full backup was saved as %s before deleting anything (Advanced Parameters &gt; DB Backup).</source>
+        <target>Vor dem Löschen wurde eine vollständige Sicherung als %s gespeichert (Erweiterte Einstellungen &gt; DB-Sicherung).</target>
+      </trans-unit>
+      <trans-unit id="3db220bf216d97842a81c8a592a6c678">
+        <source>The score below is computed live from your own database - it tells you if anything actually needs attention right now.</source>
+        <target>Der Wert unten wird live aus Ihrer eigenen Datenbank berechnet - er zeigt Ihnen, ob gerade tatsächlich etwas Aufmerksamkeit erfordert.</target>
+      </trans-unit>
+      <trans-unit id="7893e7b083236f94d819be09e448e2a3">
+        <source>The same score also appears in the left column of the PrestaShop Dashboard, clearly labelled as coming from this module, with a link straight back here.</source>
+        <target>Derselbe Wert erscheint auch in der linken Spalte des PrestaShop-Dashboards, deutlich als von diesem Modul stammend gekennzeichnet und mit einem Link direkt hierher.</target>
+      </trans-unit>
+      <trans-unit id="5dae0c7626216f747df8babb6ace8e90">
+        <source>Every action has a &quot;Preview&quot; button: it reports exactly what would change without touching anything, so you can check before you commit.</source>
+        <target>Jede Aktion hat eine Schaltfläche „Vorschau“: Sie zeigt genau an, was sich ändern würde, ohne etwas zu verändern, sodass Sie vor der Ausführung prüfen können.</target>
+      </trans-unit>
+      <trans-unit id="d8d48400e57bc46c727b03f7b1c6be90">
+        <source>&quot;Check &amp; fix&quot; and &quot;Clean &amp; optimize&quot; are always safe to run and can be scheduled automatically below.</source>
+        <target>„Prüfen &amp; reparieren“ und „Bereinigen &amp; optimieren“ können jederzeit gefahrlos ausgeführt und unten automatisch geplant werden.</target>
+      </trans-unit>
+      <trans-unit id="159af6ab6c23b47bbe1def4aaf5c67d9">
+        <source>Resetting the catalog or orders is permanent. Tick &quot;back up first&quot;, then type the confirmation phrase exactly as shown to proceed.</source>
+        <target>Das Zurücksetzen des Katalogs oder der Bestellungen ist endgültig. Setzen Sie das Häkchen bei „Zuerst sichern“ und geben Sie dann die Bestätigungsphrase genau so ein, wie sie angezeigt wird.</target>
+      </trans-unit>
+      <trans-unit id="bdb10b480391c666c8cfb64e26ef5245">
+        <source>Need to remove just a handful of orders instead of everything? Search for them in &quot;Delete selected orders&quot; and pick only the ones you want.</source>
+        <target>Sie möchten nur einige Bestellungen statt aller entfernen? Suchen Sie unter „Ausgewählte Bestellungen löschen“ danach und wählen Sie nur die gewünschten aus.</target>
+      </trans-unit>
+      <trans-unit id="570efacd28fb66b6330e08104d1f011b">
+        <source>Backups made here appear under Advanced Parameters &gt; DB Backup, where they can be downloaded or restored using the standard PrestaShop tool.</source>
+        <target>Hier erstellte Sicherungen erscheinen unter Erweiterte Einstellungen &gt; DB-Sicherung und können dort mit dem Standard-Tool von PrestaShop heruntergeladen oder wiederhergestellt werden.</target>
+      </trans-unit>
+      <trans-unit id="3b488ade6f134eacce53039c0d3b7908">
+        <source>How this module works</source>
+        <target>So funktioniert dieses Modul</target>
+      </trans-unit>
+      <trans-unit id="2d945bd81a761a06fdc7bb699f3061ec">
+        <source>The health check could not run this time - see Advanced Parameters &gt; Logs for details. Every action below still works normally.</source>
+        <target>Die Gesundheitsprüfung konnte diesmal nicht ausgeführt werden - Details siehe Erweiterte Einstellungen &gt; Protokolle. Alle Aktionen unten funktionieren weiterhin normal.</target>
+      </trans-unit>
+      <trans-unit id="5013c8198be24ec675aad1dac46d40d6">
+        <source>never yet</source>
+        <target>noch nie</target>
+      </trans-unit>
+      <trans-unit id="97acc41d887e2d68e081c79df7580605">
+        <source>Back up by default before &quot;Check &amp; fix&quot;</source>
+        <target>Standardmäßig vor „Prüfen &amp; reparieren“ sichern</target>
+      </trans-unit>
+      <trans-unit id="39cb565e040efbab3dcb56ce75ac91e2">
+        <source>Back up by default before &quot;Clean &amp; optimize&quot;</source>
+        <target>Standardmäßig vor „Bereinigen &amp; optimieren“ sichern</target>
+      </trans-unit>
+      <trans-unit id="4e38e8c10ebe2411b547798dc87b4a52">
+        <source>Back up by default before resetting the catalog or orders</source>
+        <target>Standardmäßig vor dem Zurücksetzen des Katalogs oder der Bestellungen sichern</target>
+      </trans-unit>
+      <trans-unit id="68b87983b767414bc7528a345b716d53">
+        <source>Back up by default before deleting selected orders</source>
+        <target>Standardmäßig vor dem Löschen ausgewählter Bestellungen sichern</target>
+      </trans-unit>
+      <trans-unit id="1d9055ad116a07466ca36fecf2404f9f">
+        <source>Back up by default before removing orphaned cart data</source>
+        <target>Standardmäßig vor dem Entfernen verwaister Warenkorbdaten sichern</target>
+      </trans-unit>
+      <trans-unit id="9938aab2577690cdcd12ec456a88eaf0">
+        <source>Scheduled maintenance &amp; backups</source>
+        <target>Geplante Wartung &amp; Sicherungen</target>
+      </trans-unit>
+      <trans-unit id="ef9f6cb9fd6658f32f48175097e9f193">
+        <source>Automatically run &quot;Check &amp; fix&quot; and &quot;Clean &amp; optimize&quot;</source>
+        <target>„Prüfen &amp; reparieren“ und „Bereinigen &amp; optimieren“ automatisch ausführen</target>
+      </trans-unit>
+      <trans-unit id="18565b219fe74b0a1505476ae6f41db0">
+        <source>Also remove &quot;Orphaned cart data&quot; on each scheduled run</source>
+        <target>Bei jeder geplanten Ausführung auch „Verwaiste Warenkorbdaten“ entfernen</target>
+      </trans-unit>
+      <trans-unit id="ffcf70e892b8ac3facbac0f88602396b">
+        <source>Every</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="f5d2db7df0aeda2c7bb21a0d999957d8">
+        <source>day(s). Last run:</source>
+        <target>Tag(e). Letzte Ausführung:</target>
+      </trans-unit>
+      <trans-unit id="708c370885b930cc24a1c93ab8f01055">
+        <source>Keep backup files for</source>
+        <target>Sicherungsdateien aufbewahren für</target>
+      </trans-unit>
+      <trans-unit id="4f2b2aa1e67017ecf79d87b68611e9ac">
+        <source>day(s) (0 = keep forever)</source>
+        <target>Tag(e) (0 = unbegrenzt aufbewahren)</target>
+      </trans-unit>
+      <trans-unit id="ccd73c3a0600d7e594b399d18d4e7290">
+        <source>For automation that works even without an admin ever logging in, add this address to a real server cron job (once a day is enough):</source>
+        <target>Für eine Automatisierung, die auch ohne Anmeldung eines Administrators funktioniert, tragen Sie diese Adresse in einen echten Server-Cronjob ein (einmal täglich genügt):</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Speichern</target>
+      </trans-unit>
+      <trans-unit id="2053f493c780f85f49f4ac2f0160b747">
+        <source>The old address will stop working immediately. Continue?</source>
+        <target>Die alte Adresse funktioniert sofort nicht mehr. Fortfahren?</target>
+      </trans-unit>
+      <trans-unit id="f26514ab3a0ee0c873d8e50826e33c15">
+        <source>Generate a new address</source>
+        <target>Neue Adresse erzeugen</target>
+      </trans-unit>
+      <trans-unit id="56e38061954c40802fef6d1710811685">
+        <source>No backup files yet.</source>
+        <target>Noch keine Sicherungsdateien.</target>
+      </trans-unit>
+      <trans-unit id="50ca4c5a2ddc268625b4becb78128f79">
+        <source>Delete this backup file?</source>
+        <target>Diese Sicherungsdatei löschen?</target>
+      </trans-unit>
+      <trans-unit id="dcd15db0e4c93986b60f3f8a2458dbce">
+        <source>Backup files</source>
+        <target>Sicherungsdateien</target>
+      </trans-unit>
+      <trans-unit id="4c7ad9e5ee954c8300ebee7ea058b46b">
+        <source>Database-only snapshots this module created before its own cleanup actions. Download or restore them from Advanced Parameters &gt; DB Backup.</source>
+        <target>Reine Datenbank-Sicherungen, die dieses Modul vor seinen eigenen Bereinigungsaktionen erstellt hat. Herunterladen oder wiederherstellen können Sie sie unter Erweiterte Einstellungen &gt; DB-Sicherung.</target>
+      </trans-unit>
+      <trans-unit id="004bf6c9a40003140292e97330236c53">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="0eceeb45861f9585dd7a97a3e36f85c6">
+        <source>Created</source>
+        <target>Erstellt</target>
+      </trans-unit>
+      <trans-unit id="6f6cb72d544962fa333e2e34ce64f719">
+        <source>Size</source>
+        <target>Größe</target>
+      </trans-unit>
+      <trans-unit id="51c45b795d5d18a3e4e0c37e8b20a141">
+        <source>Table</source>
+        <target>Tabelle</target>
+      </trans-unit>
+      <trans-unit id="fffcb4d1e12c96b2f571f77ad25878b8">
+        <source>Reason</source>
+        <target>Grund</target>
+      </trans-unit>
+      <trans-unit id="84ef875b8baaee2ac27df72545554b65">
+        <source>Row(s) affected</source>
+        <target>Betroffene Zeile(n)</target>
+      </trans-unit>
+      <trans-unit id="86bc2eadffe3fc38fa559cef1686347b">
+        <source>Back up the affected rows first</source>
+        <target>Zuerst die betroffenen Zeilen sichern</target>
+      </trans-unit>
+      <trans-unit id="5b70e1edc9678c4338e5160faefa560c">
+        <source>Preview (no changes)</source>
+        <target>Vorschau (keine Änderungen)</target>
+      </trans-unit>
+      <trans-unit id="9639e32cab248434a17ab32237cb3b71">
+        <source>Apply</source>
+        <target>Anwenden</target>
+      </trans-unit>
+      <trans-unit id="9b587f94e7c6fb703000d2d32618a55a">
+        <source>Orphaned cart data</source>
+        <target>Verwaiste Warenkorbdaten</target>
+      </trans-unit>
+      <trans-unit id="7acd0e499626a65bb6393e6fbc3d9741">
+        <source>Finds cart rows that still add to cart quantities although no valid cart line stands behind them: customizations still sitting in a cart after customization was switched off on their product, and cart lines saved under cart id 0, which no real cart can have. A cart that already became an order is never touched - it is listed below for you to review instead.</source>
+        <target>Findet Warenkorbzeilen, die weiterhin zu den Warenkorbmengen beitragen, obwohl keine gültige Warenkorbzeile dahintersteht: Personalisierungen, die noch in einem Warenkorb liegen, nachdem die Personalisierung für ihr Produkt deaktiviert wurde, sowie Warenkorbzeilen mit Warenkorb-ID 0, die es in keinem echten Warenkorb geben kann. Ein Warenkorb, aus dem bereits eine Bestellung wurde, wird nie angetastet - er wird stattdessen unten zur Überprüfung aufgelistet.</target>
+      </trans-unit>
+      <trans-unit id="5a6c0c936c187b8816bed2a0f307834a">
+        <source>Remove the orphaned cart data found by the preview?</source>
+        <target>Die in der Vorschau gefundenen verwaisten Warenkorbdaten entfernen?</target>
+      </trans-unit>
+      <trans-unit id="78218e2bb13bb0b551d8516ab9ea6f7e">
+        <source>Customizations whose product has no customization field left: %d</source>
+        <target>Personalisierungen, deren Produkt kein Personalisierungsfeld mehr hat: %d</target>
+      </trans-unit>
+      <trans-unit id="a85eba4c6c699122b2bb1387ea4813ad">
+        <source>Cart</source>
+        <target>Warenkorb</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="da22c93ccb398c72070f4000cc7b59a1">
+        <source>Customization</source>
+        <target>Personalisierung</target>
+      </trans-unit>
+      <trans-unit id="f29ddbfb905eb2593fdcdfb243f9af85">
+        <source>Added</source>
+        <target>Hinzugefügt</target>
+      </trans-unit>
+      <trans-unit id="57eb32404325508f89897077ce7a83ff">
+        <source>Cart lines saved under cart id 0: %d</source>
+        <target>Warenkorbzeilen mit Warenkorb-ID 0: %d</target>
+      </trans-unit>
+      <trans-unit id="1dc03dc4b9cfbe39ffccfffa6c68ae63">
+        <source>Skipped: cart #%d has a linked order (%s), review manually - product %d, customization %d.</source>
+        <target>Übersprungen: Zum Warenkorb #%d gibt es eine Bestellung (%s), bitte manuell prüfen - Produkt %d, Personalisierung %d.</target>
+      </trans-unit>
+      <trans-unit id="53bcfc5a9d7e9474fd877205b713bccf">
+        <source>None found.</source>
+        <target>Nichts gefunden.</target>
+      </trans-unit>
+      <trans-unit id="45c33cf06675cc94b47435977b09aada">
+        <source>Showing the first %d of %d.</source>
+        <target>Angezeigt werden die ersten %d von %d.</target>
+      </trans-unit>
+      <trans-unit id="095f22710d328b93c696261eec0b858b">
+        <source>Back up everything first (recommended)</source>
+        <target>Zuerst alles sichern (empfohlen)</target>
+      </trans-unit>
+      <trans-unit id="f0a1e991681406add5dacae98d08960f">
+        <source>Type %s to confirm:</source>
+        <target>Geben Sie zur Bestätigung %s ein:</target>
+      </trans-unit>
+      <trans-unit id="a7769fca3217d108339bd888e5e413a3">
+        <source>This cannot be undone except from a backup. Continue?</source>
+        <target>Dies kann nur über eine Sicherung rückgängig gemacht werden. Fortfahren?</target>
+      </trans-unit>
+      <trans-unit id="8fb41b3911b7f22a4e1d2dbfd77bc403">
+        <source>Delete permanently</source>
+        <target>Endgültig löschen</target>
+      </trans-unit>
+      <trans-unit id="21c264e8a0cc7a6638f93eb9388f779a">
+        <source>Delete selected orders</source>
+        <target>Ausgewählte Bestellungen löschen</target>
+      </trans-unit>
+      <trans-unit id="694a2a6915b8bf6486702753b524f46b">
+        <source>Search for specific orders - stray test transactions, for example - and permanently delete only the ones you pick. Everything else is left untouched.</source>
+        <target>Suchen Sie gezielt nach Bestellungen - zum Beispiel übrig gebliebenen Testtransaktionen - und löschen Sie nur die ausgewählten endgültig. Alles andere bleibt unberührt.</target>
+      </trans-unit>
+      <trans-unit id="7a8b8ceabf062da5297761014289aeae">
+        <source>Order ID or reference</source>
+        <target>Bestell-ID oder Referenz</target>
+      </trans-unit>
+      <trans-unit id="928b0f4d797f95cb8429e86b3e0adbcb">
+        <source>Any status</source>
+        <target>Beliebiger Status</target>
+      </trans-unit>
+      <trans-unit id="13348442cc6a27032d2b4aa28b75a5d3">
+        <source>Search</source>
+        <target>Suchen</target>
+      </trans-unit>
+      <trans-unit id="09f688321dc5947d2ec6c86cfbb0fe80">
+        <source>No orders match this search.</source>
+        <target>Keine Bestellungen entsprechen dieser Suche.</target>
+      </trans-unit>
+      <trans-unit id="b718adec73e04ce3ec720dd11a06a308">
+        <source>ID</source>
+        <target>ID</target>
+      </trans-unit>
+      <trans-unit id="63d5049791d9d79d86e9a108b0a999ca">
+        <source>Reference</source>
+        <target>Referenz</target>
+      </trans-unit>
+      <trans-unit id="44749712dbec183e983dcd78a7736c41">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="ce26601dac0dea138b7295f02b7620a7">
+        <source>Customer</source>
+        <target>Kunde</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="96b0141273eabab320119c467cdcaf17">
+        <source>Total</source>
+        <target>Gesamt</target>
+      </trans-unit>
+      <trans-unit id="d32d298163b29dda52d67108a7905004">
+        <source>Back up the selected orders first</source>
+        <target>Zuerst die ausgewählten Bestellungen sichern</target>
+      </trans-unit>
+      <trans-unit id="61803b5b14f3f59c6ee9f971000a6f6e">
+        <source>I understand the checked orders will be permanently deleted</source>
+        <target>Ich verstehe, dass die markierten Bestellungen endgültig gelöscht werden</target>
+      </trans-unit>
+      <trans-unit id="95ea46d4c2858281456c428a61021f38">
+        <source>Preview selected (no changes)</source>
+        <target>Auswahl in der Vorschau (keine Änderungen)</target>
+      </trans-unit>
+      <trans-unit id="fb4f7dccd1000174da0ae8049a9a61e2">
+        <source>Delete the checked orders permanently?</source>
+        <target>Die markierten Bestellungen endgültig löschen?</target>
+      </trans-unit>
+      <trans-unit id="d3b206d196cd6be3a2764c1fb90b200f">
+        <source>Delete selected</source>
+        <target>Ausgewählte löschen</target>
+      </trans-unit>
+      <trans-unit id="dd1f775e443ff3b9a89270713580a51b">
+        <source>Previous</source>
+        <target>Zurück</target>
+      </trans-unit>
+      <trans-unit id="b8065ad2628f1f82f3167af0947b3e43">
+        <source>Page %d of %d</source>
+        <target>Seite %d von %d</target>
+      </trans-unit>
+      <trans-unit id="10ac3d04253ef7e1ddc73e6091c0cd55">
+        <source>Next</source>
+        <target>Weiter</target>
+      </trans-unit>
+      <trans-unit id="feffa4bd36993fdb36b553947aef3730">
+        <source>Select at least one order first.</source>
+        <target>Wählen Sie zuerst mindestens eine Bestellung aus.</target>
+      </trans-unit>
+      <trans-unit id="d22c9fc0f753d39d7a31988703fda0e4">
+        <source>Preview complete: deleting %d order(s) would remove %d row(s) across %d table(s). Nothing has been changed yet.</source>
+        <target>Vorschau abgeschlossen: Das Löschen von %d Bestellung(en) würde %d Zeile(n) in %d Tabelle(n) entfernen. Es wurde noch nichts geändert.</target>
+      </trans-unit>
+      <trans-unit id="7b8b46c637fb97c84da02fa44a411066">
+        <source>Select at least one order first. Nothing was deleted.</source>
+        <target>Wählen Sie zuerst mindestens eine Bestellung aus. Es wurde nichts gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="7d1b8ae2c79945b9ec1912e4a78bc63c">
+        <source>Tick &quot;I understand...&quot; to confirm. Nothing was deleted.</source>
+        <target>Setzen Sie zur Bestätigung das Häkchen bei „Ich verstehe ...“. Es wurde nichts gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="cc1de50603eebb8ecb481da36c80ff58">
+        <source>%d order(s) permanently deleted.</source>
+        <target>%d Bestellung(en) endgültig gelöscht.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
