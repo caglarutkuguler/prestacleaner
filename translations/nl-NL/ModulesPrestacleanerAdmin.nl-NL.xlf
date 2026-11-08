@@ -108,7 +108,7 @@
       </trans-unit>
       <trans-unit id="4223bc3d0972bb3ba5107ff0e15f1991">
         <source>The cleanup hit a database error and was rolled back - nothing was deleted. The error is in Advanced Parameters &gt; Logs.</source>
-        <target>Bij het opschonen is een databasefout opgetreden en alles is teruggedraaid - er is niets verwijderd. De fout staat in Geavanceerde parameters &gt; Logs.</target>
+        <target>Bij het opschonen is een databasefout opgetreden en alles is teruggedraaid - er is niets verwijderd. De fout staat in Geavanceerde instellingen &gt; Logboeken.</target>
       </trans-unit>
       <trans-unit id="c4f632d3f26eb74dad989d17e5bcf80d">
         <source>Done - %d orphaned customization(s) and %d phantom cart line(s) with cart id 0 removed.</source>
@@ -116,7 +116,7 @@
       </trans-unit>
       <trans-unit id="6bf323212d7b06e3e306dc63732b36bc">
         <source>A backup was saved as %s (Advanced Parameters &gt; DB Backup).</source>
-        <target>Er is een back-up opgeslagen als %s (Geavanceerde parameters &gt; Database-back-up).</target>
+        <target>Er is een back-up opgeslagen als %s (Geavanceerde instellingen &gt; DB-backup).</target>
       </trans-unit>
       <trans-unit id="465d904e00e38f877cff8d967b1d10d6">
         <source>The backup could not be created - please check disk space and permissions.</source>
@@ -148,7 +148,7 @@
       </trans-unit>
       <trans-unit id="a82d9278b469b312556548fb29a74e3c">
         <source>A full backup was saved as %s before deleting anything (Advanced Parameters &gt; DB Backup).</source>
-        <target>Er is een volledige back-up opgeslagen als %s voordat er iets is verwijderd (Geavanceerde parameters &gt; Database-back-up).</target>
+        <target>Er is een volledige back-up opgeslagen als %s voordat er iets is verwijderd (Geavanceerde instellingen &gt; DB-backup).</target>
       </trans-unit>
       <trans-unit id="3db220bf216d97842a81c8a592a6c678">
         <source>The score below is computed live from your own database - it tells you if anything actually needs attention right now.</source>
@@ -176,7 +176,7 @@
       </trans-unit>
       <trans-unit id="570efacd28fb66b6330e08104d1f011b">
         <source>Backups made here appear under Advanced Parameters &gt; DB Backup, where they can be downloaded or restored using the standard PrestaShop tool.</source>
-        <target>Back-ups die hier worden gemaakt, verschijnen onder Geavanceerde parameters &gt; Database-back-up, waar u ze met de standaard PrestaShop-tool kunt downloaden of herstellen.</target>
+        <target>Back-ups die hier worden gemaakt, verschijnen onder Geavanceerde instellingen &gt; DB-backup, waar u ze met de standaard PrestaShop-tool kunt downloaden of herstellen.</target>
       </trans-unit>
       <trans-unit id="3b488ade6f134eacce53039c0d3b7908">
         <source>How this module works</source>
@@ -184,7 +184,7 @@
       </trans-unit>
       <trans-unit id="2d945bd81a761a06fdc7bb699f3061ec">
         <source>The health check could not run this time - see Advanced Parameters &gt; Logs for details. Every action below still works normally.</source>
-        <target>De gezondheidscontrole kon deze keer niet worden uitgevoerd - zie Geavanceerde parameters &gt; Logs voor details. Alle onderstaande acties werken nog gewoon.</target>
+        <target>De gezondheidscontrole kon deze keer niet worden uitgevoerd - zie Geavanceerde instellingen &gt; Logboeken voor details. Alle onderstaande acties werken nog gewoon.</target>
       </trans-unit>
       <trans-unit id="5013c8198be24ec675aad1dac46d40d6">
         <source>never yet</source>
@@ -268,7 +268,7 @@
       </trans-unit>
       <trans-unit id="4c7ad9e5ee954c8300ebee7ea058b46b">
         <source>Database-only snapshots this module created before its own cleanup actions. Download or restore them from Advanced Parameters &gt; DB Backup.</source>
-        <target>Momentopnamen van alleen de database die deze module vóór de eigen opschoonacties heeft gemaakt. Download of herstel ze via Geavanceerde parameters &gt; Database-back-up.</target>
+        <target>Momentopnamen van alleen de database die deze module vóór de eigen opschoonacties heeft gemaakt. Download of herstel ze via Geavanceerde instellingen &gt; DB-backup.</target>
       </trans-unit>
       <trans-unit id="004bf6c9a40003140292e97330236c53">
         <source>Action</source>
