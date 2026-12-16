@@ -22,5 +22,5 @@ function upgrade_module_3_4_0($module)
 {
     require_once dirname(__FILE__) . '/../classes/MegVentureReviewNudge.php';
 
-    return MegVentureReviewNudge::ensureInstalledAt();
+    return PrestaCleanerReviewNudge::ensureInstalledAt();
 }

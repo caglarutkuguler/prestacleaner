@@ -10,7 +10,7 @@ if (!defined('_PS_VERSION_')) {
 
 /**
  * ============================================================================
- *  MegVentureReviewNudge — drop-in review-request line for the configuration
+ *  PrestaCleanerReviewNudge — drop-in review-request line for the configuration
  *  page of MEG Venture modules.
  *
  *  A single line asking the merchant to leave a review, shown only on this
@@ -28,7 +28,9 @@ if (!defined('_PS_VERSION_')) {
  *  -----------------------------------------------------------------------
  *  1. Copy this file into that module as `classes/MegVentureReviewNudge.php`.
  *     It has no dependency on anything outside the module folder.
- *  2. Adjust the constants below: CONFIG_PREFIX to that module's own prefix,
+ *  2. Rename the class to <ModuleClass>ReviewNudge, so that two modules loaded
+ *     in one request never declare the same class. Then adjust the constants
+ *     below: CONFIG_PREFIX to that module's own prefix,
  *     REVIEW_URL to that module's product page form. For the four modules
  *     sold on PrestaShop Addons (squaremeter, strongpassword, recaptcha_v3,
  *     onefee), REVIEW_URL is https://addons.prestashop.com/en/ratings.php —
@@ -38,11 +40,11 @@ if (!defined('_PS_VERSION_')) {
  *     drifts (memory/addons-review-link.md). A REVIEW_URL without a {lang}
  *     placeholder passes through reviewUrl() untouched, so it is a
  *     one-line change either way.
- *  3. In install():    MegVentureReviewNudge::onInstall()
- *     In uninstall():  MegVentureReviewNudge::onUninstall()
- *     In getContent(): $out = MegVentureReviewNudge::handleRequest($this)
- *                           . MegVentureReviewNudge::render($this, $configureUrl);
- *     In upgrade-X.Y.Z.php: MegVentureReviewNudge::ensureInstalledAt()
+ *  3. In install():    PrestaCleanerReviewNudge::onInstall()
+ *     In uninstall():  PrestaCleanerReviewNudge::onUninstall()
+ *     In getContent(): $out = PrestaCleanerReviewNudge::handleRequest($this)
+ *                           . PrestaCleanerReviewNudge::render($this, $configureUrl);
+ *     In upgrade-X.Y.Z.php: PrestaCleanerReviewNudge::ensureInstalledAt()
  *     (existing installs have no install date; this starts their clock at
  *     the upgrade instead).
  *  4. Add the four strings below to translations/<iso>.php with the source
@@ -51,7 +53,9 @@ if (!defined('_PS_VERSION_')) {
  *     quote-escaped source string.
  *  -----------------------------------------------------------------------
  */
-class MegVentureReviewNudge
+/* The class name is this module's own (PrestaCleanerReviewNudge): PrestaShop can load two
+   MEG Venture modules in one request, and two classes of one name stop it. */
+class PrestaCleanerReviewNudge
 {
     /* Everything module-specific lives in these four constants. */
     const CONFIG_PREFIX = 'PRESTACLEANER_';

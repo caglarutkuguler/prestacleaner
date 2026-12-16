@@ -55,7 +55,7 @@ class PrestaCleaner extends Module
     {
         $this->name = 'prestacleaner';
         $this->tab = 'administration';
-        $this->version = '3.6.1';
+        $this->version = '3.6.2';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->multishop_context = Shop::CONTEXT_ALL;
@@ -76,7 +76,7 @@ class PrestaCleaner extends Module
         return parent::install()
             && $this->registerHook('actionAdminControllerSetMedia')
             && $this->registerHook('dashboardZoneOne')
-            && MegVentureReviewNudge::onInstall()
+            && PrestaCleanerReviewNudge::onInstall()
             && Configuration::updateGlobalValue(self::CONF_CRON_TOKEN, self::generateCronToken())
             && Configuration::updateGlobalValue(self::CONF_AUTO_ENABLED, 0)
             && Configuration::updateGlobalValue(self::CONF_AUTO_INTERVAL_DAYS, 30)
@@ -93,7 +93,7 @@ class PrestaCleaner extends Module
     public function uninstall()
     {
         require_once _PS_MODULE_DIR_ . 'prestacleaner/classes/MegVentureReviewNudge.php';
-        MegVentureReviewNudge::onUninstall();
+        PrestaCleanerReviewNudge::onUninstall();
 
         foreach ([
             self::CONF_CRON_TOKEN, self::CONF_AUTO_ENABLED, self::CONF_AUTO_INTERVAL_DAYS,
@@ -1690,8 +1690,8 @@ class PrestaCleaner extends Module
         $rotatedCron = self::ensureStrongCronToken();
 
         // May redirect (review click) — before anything renders on purpose.
-        $nudge = MegVentureReviewNudge::handleRequest($this)
-            . MegVentureReviewNudge::render($this, $this->getConfigureUrl());
+        $nudge = PrestaCleanerReviewNudge::handleRequest($this)
+            . PrestaCleanerReviewNudge::render($this, $this->getConfigureUrl());
         $banner = $rotatedCron
             ? $this->alert('warning', $this->trans('A new scheduled-cleaning URL was generated because the previous secret used a weak generator. Update it wherever your old one was configured.', [], 'Modules.Prestacleaner.Admin'))
             : '';
