@@ -2,6 +2,15 @@
 
 _Only customer-relevant changes are listed. Internal refactoring, tests and housekeeping are omitted._
 
+## 3.7.0
+
+### New
+- Monthly store-health e-mail (off by default). Tick "E-mail me the store health score once a month" under Scheduled maintenance & backups and the module mails the health score, the change since the last report and what was found - to the shop's e-mail address or to one you enter. It only reads the database and never deletes anything, and it is sent even when scheduled cleaning is off. The e-mail leaves with the first call of the cron address or the first back-office visit of a month, at most once a month. "Send a test health report now" sends one at once without counting as the month's report
+- The cron address answers with `health_report_sent` so a cron log shows when a report went out
+
+### Fixed
+- The cron address works with backups switched on. The backups folder was looked up through a constant that only exists inside the back office, so a run started by the cron address could not open its backup file: on PHP 8 the run ended with "Scheduled cleanup failed", on PHP 7 a folder named `_PS_ADMIN_DIR_` could appear. The module now finds the back-office folder itself, and it never writes a backup anywhere else. Runs started from the back office were not affected
+
 ## 3.6.1
 
 ### New
@@ -18,8 +27,3 @@ _Only customer-relevant changes are listed. Internal refactoring, tests and hous
 - Backs up the affected rows first (on by default, its own setting under Scheduled maintenance & backups), into the same compressed SQL backup files as every other action
 - Each run that removes or skips something is written to Advanced Parameters › Logs with the counts per kind and the backup file name; a run that only repeats the same skipped carts is not logged again
 - Can join the scheduled run (cron URL and back-office fallback) through a new "Also remove "Orphaned cart data" on each scheduled run" checkbox — off by default. The cron response and the stored last-run summary gain an orphaned-cart-rows count
-
-## 3.5.0
-
-### New
-- Clean & optimize now reaps onefee's orphaned cart-fee configuration rows. The onefee module stores two configuration rows per fee line in a cart, keyed by cart id, and only specific cart events remove them — so every cart deleted by this module's own abandoned-cart cleanup (or by anything else) left its rows behind forever, and PrestaShop loads the whole configuration table into memory on every page view. The new rule runs right after the abandoned-cart cleanup and deletes only rows whose cart no longer exists; rows belonging to a living cart are never touched, however old, because a cart can come back to life and its fee pricing reads from these rows. Preview counts it, apply backs the rows up first, exactly like every other rule
