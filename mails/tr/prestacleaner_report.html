@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Mağaza sağlık raporu</title></head>
+<body style="margin:0;padding:24px;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#25313c;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;">
+  <tr><td style="padding:24px 28px 8px;">
+    <p style="margin:0 0 4px;font-size:13px;color:#6b7785;">{shop_name}</p>
+    <h1 style="margin:0;font-size:20px;">Mağaza sağlık raporu</h1>
+  </td></tr>
+  <tr><td style="padding:8px 28px;">
+    <p style="margin:0;font-size:44px;font-weight:bold;line-height:1.1;">{score}<span style="font-size:18px;font-weight:normal;color:#6b7785;">/100</span></p>
+    <p style="margin:4px 0 0;font-size:16px;"><strong>{label}</strong></p>
+    <p style="margin:6px 0 0;font-size:14px;color:#6b7785;">{change}</p>
+  </td></tr>
+  <tr><td style="padding:8px 28px 4px;font-size:14px;line-height:1.5;">
+    <p style="margin:8px 0 4px;"><strong>Bulunanlar</strong></p>
+    {reasons_html}
+  </td></tr>
+  <tr><td style="padding:8px 28px 24px;font-size:13px;line-height:1.5;color:#6b7785;">
+    <p style="margin:8px 0 0;">Bu rapor veritabanınızı yalnızca okur; rapor hiçbir şeyi değiştirmedi. Bir bulguyu gidermek için arka ofiste Modüller &gt; Database Cleaner sayfasını açın.</p>
+    <p style="margin:8px 0 0;">Bu e-postayı ayda bir alırsınız, çünkü Database Cleaner içinde aylık sağlık raporu açık. Oradan istediğiniz zaman kapatabilirsiniz.</p>
+  </td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{shop_name} - Store health report
+
+Score: {score}/100 - {label}
+{change}
+
+What was found:
+{reasons_txt}
+
+This report only reads your database; nothing was changed by it. To act on a finding, open Modules > Database Cleaner in your back office.
+
+You receive this e-mail once a month because the monthly health report is switched on in Database Cleaner. Switch it off there at any time.

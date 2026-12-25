@@ -470,6 +470,50 @@
         <source>%d order(s) permanently deleted.</source>
         <target>%d ordine/i eliminato/i definitivamente.</target>
       </trans-unit>
+      <trans-unit id="80c60698c317433cebeeb041c2712021">
+        <source>This is the first report.</source>
+        <target>Questo è il primo rapporto.</target>
+      </trans-unit>
+      <trans-unit id="3a6d3509d52fe055d43faf755eacbcf8">
+        <source>No change since the last report.</source>
+        <target>Nessuna modifica dall’ultimo rapporto.</target>
+      </trans-unit>
+      <trans-unit id="e8a62714ffcd638339efa6b790cc4d61">
+        <source>%1$s points since the last report (%2$d).</source>
+        <target>%1$s punti dall’ultimo rapporto (punteggio precedente: %2$d).</target>
+      </trans-unit>
+      <trans-unit id="cda83437aeceb29d7ee3412909b1b6fa">
+        <source>Store health report: %1$d/100 - %2$s</source>
+        <target>Rapporto sullo stato del negozio: %1$d/100 - %2$s</target>
+      </trans-unit>
+      <trans-unit id="46b4f0ea7abb2f00a7977316ddcbaa9c">
+        <source>The address for the health report is not a valid e-mail address. Nothing was saved.</source>
+        <target>L’indirizzo per il rapporto sullo stato non è un indirizzo e-mail valido. Non è stato salvato nulla.</target>
+      </trans-unit>
+      <trans-unit id="aa52fd129c61f5f23d932c8d3a21b567">
+        <source>The test report was sent to %s.</source>
+        <target>Il rapporto di prova è stato inviato a %s.</target>
+      </trans-unit>
+      <trans-unit id="9c7eb7afe1fb68af5abd432b64561f81">
+        <source>The test report could not be sent. Check the e-mail settings of the shop (Advanced Parameters &gt; E-mail) and the address below.</source>
+        <target>Impossibile inviare il rapporto di prova. Controllare le impostazioni e-mail del negozio (Parametri avanzati &gt; E-mail) e l’indirizzo qui sotto.</target>
+      </trans-unit>
+      <trans-unit id="549e34375128a64832f16bf951187cfe">
+        <source>E-mail me the store health score once a month</source>
+        <target>Inviami via e-mail il punteggio di stato del negozio una volta al mese</target>
+      </trans-unit>
+      <trans-unit id="6893c4045c12606db7009addba3fdda0">
+        <source>Send the health report to</source>
+        <target>Invia il rapporto sullo stato a</target>
+      </trans-unit>
+      <trans-unit id="9c60a8c21ea45ed8027897850d98f234">
+        <source>Empty = the e-mail address of the shop. The report holds the score, the change since the last report and what was found. It only reads the database and never deletes anything; it is sent even when scheduled cleaning is off. It leaves with the first cron call or back-office visit of a month. Last report:</source>
+        <target>Vuoto = l’indirizzo e-mail del negozio. Il rapporto contiene il punteggio, la variazione rispetto all’ultimo rapporto e quanto rilevato. Legge soltanto il database e non elimina mai nulla; viene inviato anche quando la pulizia programmata è disattivata. Parte alla prima chiamata cron o alla prima visita al back office del mese. Ultimo rapporto:</target>
+      </trans-unit>
+      <trans-unit id="e9ba0697cef6f89f36fec0a085080f1a">
+        <source>Send a test health report now</source>
+        <target>Invia ora un rapporto di prova sullo stato</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

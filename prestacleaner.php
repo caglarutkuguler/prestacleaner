@@ -8,6 +8,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once dirname(__FILE__) . '/classes/PrestaCleanerMonthlyReport.php';
+
 /**
  * Safely cleans up a PrestaShop database and its related files: fixes orphan
  * rows left behind by deleted products/orders/modules, clears abandoned carts
@@ -37,6 +39,10 @@ class PrestaCleaner extends Module
     const CONF_AUTO_CART_ORPHANS = 'PRESTACLEANER_AUTO_CART_ORPHANS';
     const CONF_BACKUP_RETENTION_DAYS = 'PRESTACLEANER_BACKUP_RETENTION_DAYS';
     const CONF_HEALTH_CACHE = 'PRESTACLEANER_HEALTH_CACHE';
+    const CONF_REPORT_ENABLED = 'PRESTACLEANER_REPORT_ENABLED';
+    const CONF_REPORT_EMAIL = 'PRESTACLEANER_REPORT_EMAIL';
+    const CONF_REPORT_LAST_MONTH = 'PRESTACLEANER_REPORT_LAST_MONTH';
+    const CONF_REPORT_LAST_SCORE = 'PRESTACLEANER_REPORT_LAST_SCORE';
 
     /** Auto (scheduled) runs only ever perform these backed-up orphan cleanups ('cart_orphans' only when opted in). Truncation can never be scheduled. */
     const AUTO_RUN_ACTIONS = ['fix', 'optimize', 'cart_orphans'];
@@ -55,7 +61,7 @@ class PrestaCleaner extends Module
     {
         $this->name = 'prestacleaner';
         $this->tab = 'administration';
-        $this->version = '3.6.2';
+        $this->version = '3.7.0';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->multishop_context = Shop::CONTEXT_ALL;
@@ -87,7 +93,9 @@ class PrestaCleaner extends Module
             && Configuration::updateGlobalValue(self::CONF_BACKUP_BEFORE_DELETE_ORDERS, 1)
             && Configuration::updateGlobalValue(self::CONF_BACKUP_BEFORE_CART_ORPHANS, 1)
             && Configuration::updateGlobalValue(self::CONF_AUTO_CART_ORPHANS, 0)
-            && Configuration::updateGlobalValue(self::CONF_BACKUP_RETENTION_DAYS, 14);
+            && Configuration::updateGlobalValue(self::CONF_BACKUP_RETENTION_DAYS, 14)
+            && Configuration::updateGlobalValue(self::CONF_REPORT_ENABLED, 0)
+            && Configuration::updateGlobalValue(self::CONF_REPORT_EMAIL, '');
     }
 
     public function uninstall()
@@ -101,6 +109,7 @@ class PrestaCleaner extends Module
             self::CONF_BACKUP_BEFORE_OPTIMIZE, self::CONF_BACKUP_BEFORE_TRUNCATE,
             self::CONF_BACKUP_BEFORE_DELETE_ORDERS, self::CONF_BACKUP_BEFORE_CART_ORPHANS, self::CONF_AUTO_CART_ORPHANS,
             self::CONF_BACKUP_RETENTION_DAYS, self::CONF_HEALTH_CACHE,
+            self::CONF_REPORT_ENABLED, self::CONF_REPORT_EMAIL, self::CONF_REPORT_LAST_MONTH, self::CONF_REPORT_LAST_SCORE,
         ] as $key) {
             Configuration::deleteByName($key);
         }
@@ -116,22 +125,153 @@ class PrestaCleaner extends Module
      */
     public function hookActionAdminControllerSetMedia()
     {
-        if (!Configuration::get(self::CONF_AUTO_ENABLED)) {
+        $cleanupDue = false;
+        if (Configuration::get(self::CONF_AUTO_ENABLED)) {
+            $intervalDays = max(1, (int) Configuration::get(self::CONF_AUTO_INTERVAL_DAYS));
+            $lastRun = (int) Configuration::get(self::CONF_AUTO_LAST_RUN);
+            $cleanupDue = (time() - $lastRun) >= ($intervalDays * 86400);
+        }
+        // The monthly health e-mail has its own switch: it is sent even when scheduled cleaning is off.
+        $reportDue = PrestaCleanerMonthlyReport::isDue(
+            Configuration::get(self::CONF_REPORT_ENABLED),
+            Configuration::get(self::CONF_REPORT_LAST_MONTH),
+            time()
+        );
+        if (!$cleanupDue && !$reportDue) {
             return;
         }
 
-        $intervalDays = max(1, (int) Configuration::get(self::CONF_AUTO_INTERVAL_DAYS));
-        $lastRun = (int) Configuration::get(self::CONF_AUTO_LAST_RUN);
-        if ((time() - $lastRun) < ($intervalDays * 86400)) {
-            return;
-        }
-
-        register_shutdown_function(function () {
+        register_shutdown_function(function () use ($cleanupDue, $reportDue) {
             if (function_exists('fastcgi_finish_request')) {
                 @fastcgi_finish_request();
             }
-            self::runScheduledCleanup();
+            if ($cleanupDue) {
+                self::runScheduledCleanup();
+            }
+            if ($reportDue) {
+                self::maybeSendMonthlyReport();
+            }
         });
+    }
+
+    /**
+     * Sends the monthly health e-mail when it is switched on and none went out this month.
+     * Called by the cron address and by the back-office fallback; never throws.
+     *
+     * @return bool whether a report was sent
+     */
+    public static function maybeSendMonthlyReport()
+    {
+        try {
+            if (!PrestaCleanerMonthlyReport::isDue(
+                Configuration::get(self::CONF_REPORT_ENABLED),
+                Configuration::get(self::CONF_REPORT_LAST_MONTH),
+                time()
+            )) {
+                return false;
+            }
+            $module = Module::getInstanceByName('prestacleaner');
+
+            return $module instanceof self ? $module->sendHealthReport(false) : false;
+        } catch (Throwable $e) {
+            PrestaShopLogger::addLog('PrestaCleaner monthly report: '.$e->getMessage(), 3);
+
+            return false;
+        }
+    }
+
+    /**
+     * Address the health report goes to; '' when neither the setting nor the shop has one.
+     */
+    public function getReportRecipient()
+    {
+        return PrestaCleanerMonthlyReport::recipient(
+            Configuration::get(self::CONF_REPORT_EMAIL),
+            Configuration::get('PS_SHOP_EMAIL')
+        );
+    }
+
+    /**
+     * Computes the health score and mails it. Reads only; nothing is cleaned by it.
+     *
+     * A regular report marks the month before the e-mail leaves, so two triggers at the same
+     * moment cannot send two; the mark is taken back when the e-mail cannot be sent. A test
+     * report leaves the month and the remembered score alone.
+     *
+     * @param bool $test
+     *
+     * @return bool
+     */
+    public function sendHealthReport($test = false)
+    {
+        $to = $this->getReportRecipient();
+        if ($to === '') {
+            return false;
+        }
+        $report = self::computeHealthReportCached(0);
+        if (!PrestaCleanerMonthlyReport::isUsable($report)) {
+            return false;
+        }
+        $previousMonth = (string) Configuration::get(self::CONF_REPORT_LAST_MONTH);
+        $previousScore = Configuration::get(self::CONF_REPORT_LAST_SCORE);
+        if (!$test) {
+            Configuration::updateGlobalValue(self::CONF_REPORT_LAST_MONTH, date('Y-m'));
+        }
+
+        $change = PrestaCleanerMonthlyReport::change($report['score'], $previousScore);
+        if ($change === null) {
+            $changeText = $this->trans('This is the first report.', [], 'Modules.Prestacleaner.Admin');
+        } elseif ($change === 0) {
+            $changeText = $this->trans('No change since the last report.', [], 'Modules.Prestacleaner.Admin');
+        } else {
+            $changeText = sprintf(
+                $this->trans('%1$s points since the last report (%2$d).', [], 'Modules.Prestacleaner.Admin'),
+                ($change > 0 ? '+' : '').$change,
+                (int) $previousScore
+            );
+        }
+        $findings = PrestaCleanerMonthlyReport::findings($report);
+        $idLang = (int) Configuration::get('PS_LANG_DEFAULT');
+        $sent = false;
+        try {
+            $sent = (bool) Mail::Send(
+                $idLang,
+                'prestacleaner_report',
+                sprintf(
+                    $this->trans('Store health report: %1$d/100 - %2$s', [], 'Modules.Prestacleaner.Admin'),
+                    (int) $report['score'],
+                    (string) $report['label']
+                ),
+                [
+                    '{shop_name}' => (string) Configuration::get('PS_SHOP_NAME'),
+                    '{score}' => (int) $report['score'],
+                    '{label}' => Tools::safeOutput((string) $report['label']),
+                    '{change}' => Tools::safeOutput($changeText),
+                    '{reasons_html}' => $findings['html'],
+                    '{reasons_txt}' => $findings['txt'],
+                ],
+                $to,
+                null,
+                null,
+                null,
+                null,
+                null,
+                dirname(__FILE__).'/mails/',
+                false
+            );
+        } catch (Throwable $e) {
+            PrestaShopLogger::addLog('PrestaCleaner health report e-mail: '.$e->getMessage(), 3);
+        }
+
+        if (!$test) {
+            if ($sent) {
+                Configuration::updateGlobalValue(self::CONF_REPORT_LAST_SCORE, (int) $report['score']);
+            } else {
+                Configuration::updateGlobalValue(self::CONF_REPORT_LAST_MONTH, $previousMonth);
+            }
+        }
+
+        return $sent;
     }
 
     /**
@@ -307,9 +447,44 @@ class PrestaCleaner extends Module
         return _DB_PREFIX_.$table;
     }
 
+    /**
+     * The back-office folder. Its constant exists only inside the back office; the cron address
+     * runs in the front office, where the folder is found by what every back-office folder holds.
+     *
+     * @return string '' when it cannot be found
+     */
+    public static function getAdminDir()
+    {
+        static $found = null;
+
+        if (defined('_PS_ADMIN_DIR_')) {
+            return rtrim(_PS_ADMIN_DIR_, '/\\');
+        }
+        if ($found === null) {
+            $found = '';
+            foreach (glob(rtrim(_PS_ROOT_DIR_, '/\\').'/*', GLOB_ONLYDIR) ?: [] as $dir) {
+                if (is_file($dir.'/index.php') && is_dir($dir.'/themes')
+                    && (is_dir($dir.'/backups') || is_file($dir.'/get-file-admin.php') || is_dir($dir.'/filemanager'))
+                ) {
+                    $found = $dir;
+                    break;
+                }
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * @return string folder with a trailing separator; '' when the back-office folder is unknown
+     */
     public static function getBackupDir()
     {
-        $dir = rtrim(_PS_ADMIN_DIR_, '/\\').DIRECTORY_SEPARATOR.'backups'.DIRECTORY_SEPARATOR;
+        $adminDir = self::getAdminDir();
+        if ($adminDir === '') {
+            return '';
+        }
+        $dir = $adminDir.DIRECTORY_SEPARATOR.'backups'.DIRECTORY_SEPARATOR;
 
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
@@ -331,6 +506,9 @@ class PrestaCleaner extends Module
     {
         $dir = self::getBackupDir();
         $out = [];
+        if ($dir === '') {
+            return $out;
+        }
 
         foreach (glob($dir.self::BACKUP_PREFIX.'*.sql.gz') ?: [] as $path) {
             $file = basename($path);
@@ -364,7 +542,11 @@ class PrestaCleaner extends Module
             return false;
         }
 
-        $path = self::getBackupDir().basename($filename);
+        $dir = self::getBackupDir();
+        if ($dir === '') {
+            return false;
+        }
+        $path = $dir.basename($filename);
 
         return file_exists($path) && @unlink($path);
     }
@@ -395,7 +577,9 @@ class PrestaCleaner extends Module
     protected static function openBackup($label)
     {
         $filename = self::BACKUP_PREFIX.date('Ymd-His').'-'.preg_replace('/[^a-z0-9\-]+/i', '', $label).'.sql.gz';
-        $handle = @gzopen(self::getBackupDir().$filename, 'wb9');
+        $dir = self::getBackupDir();
+        // Never write a dump anywhere but the back-office backups folder.
+        $handle = $dir !== '' ? @gzopen($dir.$filename, 'wb9') : false;
 
         if (!$handle) {
             return [false, null];
@@ -1698,6 +1882,8 @@ class PrestaCleaner extends Module
 
         if (Tools::isSubmit('submitPrestacleanerSettings')) {
             $banner = $this->processSettings();
+        } elseif (Tools::isSubmit('submitPrestacleanerTestReport')) {
+            $banner = $this->processTestReport();
         } elseif (Tools::isSubmit('submitPrestacleanerRegenToken')) {
             $banner = $this->processRegenToken();
         } elseif (Tools::isSubmit('submitPrestacleanerDeleteBackup')) {
@@ -1778,6 +1964,13 @@ class PrestaCleaner extends Module
             return $this->alert('danger', $this->trans('The backup retention must be a whole number of days between 0 and 365. Nothing was saved.', [], 'Modules.Prestacleaner.Admin'));
         }
 
+        $reportEmail = trim((string) Tools::getValue('report_email', ''));
+        if ($reportEmail !== '' && !PrestaCleanerMonthlyReport::isEmail($reportEmail)) {
+            return $this->alert('danger', $this->trans('The address for the health report is not a valid e-mail address. Nothing was saved.', [], 'Modules.Prestacleaner.Admin'));
+        }
+        Configuration::updateGlobalValue(self::CONF_REPORT_ENABLED, (int) Tools::getValue('report_enabled', 0) ? 1 : 0);
+        Configuration::updateGlobalValue(self::CONF_REPORT_EMAIL, $reportEmail);
+
         Configuration::updateGlobalValue(self::CONF_AUTO_ENABLED, (int) Tools::getValue('auto_enabled', 0) ? 1 : 0);
         Configuration::updateGlobalValue(self::CONF_AUTO_INTERVAL_DAYS, (int) $intervalRaw);
         Configuration::updateGlobalValue(self::CONF_BACKUP_RETENTION_DAYS, (int) $retentionRaw);
@@ -1796,6 +1989,16 @@ class PrestaCleaner extends Module
         }
 
         return $this->alert('success', $message);
+    }
+
+    protected function processTestReport()
+    {
+        $to = $this->getReportRecipient();
+        if ($to !== '' && $this->sendHealthReport(true)) {
+            return $this->alert('success', sprintf($this->trans('The test report was sent to %s.', [], 'Modules.Prestacleaner.Admin'), Tools::safeOutput($to)));
+        }
+
+        return $this->alert('danger', $this->trans('The test report could not be sent. Check the e-mail settings of the shop (Advanced Parameters > E-mail) and the address below.', [], 'Modules.Prestacleaner.Admin'));
     }
 
     protected function processRegenToken()
@@ -2030,6 +2233,10 @@ class PrestaCleaner extends Module
         $lastRun = (int) Configuration::get(self::CONF_AUTO_LAST_RUN);
         $lastRunText = $lastRun ? date('Y-m-d H:i', $lastRun) : $this->trans('never yet', [], 'Modules.Prestacleaner.Admin');
         $cronUrl = $this->getCronUrl();
+        $reportEnabled = Configuration::get(self::CONF_REPORT_ENABLED) ? ' checked="checked"' : '';
+        $reportEmail = Tools::safeOutput((string) Configuration::get(self::CONF_REPORT_EMAIL));
+        $reportLast = (string) Configuration::get(self::CONF_REPORT_LAST_MONTH);
+        $reportLastText = $reportLast !== '' ? Tools::safeOutput($reportLast) : $this->trans('never yet', [], 'Modules.Prestacleaner.Admin');
 
         $backupChecks = [
             'default_backup_fix' => self::CONF_BACKUP_BEFORE_FIX,
@@ -2066,9 +2273,19 @@ class PrestaCleaner extends Module
                         <input type="number" min="0" max="365" class="form-control" style="width:120px;display:inline-block" name="backup_retention_days" value="'.$retention.'"> '.$this->trans('day(s) (0 = keep forever)', [], 'Modules.Prestacleaner.Admin').'
                     </div>
                     '.$backupHtml.'
+                    <hr>
+                    <div class="checkbox"><label><input type="checkbox" name="report_enabled" value="1"'.$reportEnabled.'> '.$this->trans('E-mail me the store health score once a month', [], 'Modules.Prestacleaner.Admin').'</label></div>
+                    <div class="form-group">
+                        <label>'.$this->trans('Send the health report to', [], 'Modules.Prestacleaner.Admin').'</label>
+                        <input type="email" maxlength="255" class="form-control" style="width:320px;display:inline-block" name="report_email" value="'.$reportEmail.'" placeholder="'.Tools::safeOutput((string) Configuration::get('PS_SHOP_EMAIL')).'">
+                        <p class="help-block">'.$this->trans('Empty = the e-mail address of the shop. The report holds the score, the change since the last report and what was found. It only reads the database and never deletes anything; it is sent even when scheduled cleaning is off. It leaves with the first cron call or back-office visit of a month. Last report:', [], 'Modules.Prestacleaner.Admin').' '.$reportLastText.'</p>
+                    </div>
                     <p>'.$this->trans('For automation that works even without an admin ever logging in, add this address to a real server cron job (once a day is enough):', [], 'Modules.Prestacleaner.Admin').'</p>
                     <p class="prestacleaner-cron-url">'.Tools::safeOutput($cronUrl).'</p>
                     <button type="submit" name="submitPrestacleanerSettings" value="1" class="btn btn-primary">'.$this->trans('Save', [], 'Modules.Prestacleaner.Admin').'</button>
+                </form>
+                <form method="post" action="'.$action.'" style="margin-top:10px">
+                    <button type="submit" name="submitPrestacleanerTestReport" value="1" class="btn btn-default">'.$this->trans('Send a test health report now', [], 'Modules.Prestacleaner.Admin').'</button>
                 </form>
                 <form method="post" action="'.$action.'" style="margin-top:10px">
                     <button type="submit" name="submitPrestacleanerRegenToken" value="1" class="btn btn-default" onclick="return confirm(\''.addslashes($this->trans('The old address will stop working immediately. Continue?', [], 'Modules.Prestacleaner.Admin')).'\');">'.$this->trans('Generate a new address', [], 'Modules.Prestacleaner.Admin').'</button>

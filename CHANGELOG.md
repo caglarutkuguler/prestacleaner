@@ -2,6 +2,17 @@
 
 All notable changes to **Database Cleaner** (`prestacleaner`).
 
+## 3.7.0
+
+### Added
+
+- **Monthly store-health e-mail (off by default).** Tick "E-mail me the store health score once a month" under *Scheduled maintenance & backups* and the module mails the health score, the change since the last report and what was found - to the shop's e-mail address or to one you enter. It only reads the database and never deletes anything, and it is sent even when scheduled cleaning is off. The e-mail leaves with the first call of the cron address or the first back-office visit of a month, at most once a month. "Send a test health report now" sends one at once without counting as the month's report.
+- The cron address answers with `health_report_sent` so a cron log shows when a report went out.
+
+### Fixed
+
+- **The cron address works with backups switched on.** The backups folder was looked up through a constant that only exists inside the back office, so a run started by the cron address could not open its backup file: on PHP 8 the run ended with "Scheduled cleanup failed", on PHP 7 a folder named `_PS_ADMIN_DIR_` could appear. The module now finds the back-office folder itself, and it never writes a backup anywhere else. Runs started from the back office were not affected.
+
 ## 3.6.2
 
 ### Fixed

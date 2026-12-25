@@ -46,10 +46,12 @@ class PrestacleanerCronModuleFrontController extends ModuleFrontController
         try {
             @set_time_limit(0);
             $result = PrestaCleaner::runScheduledCleanup();
+            // Own switch, at most once a month, reads only; a failed e-mail never fails the run.
+            $reportSent = PrestaCleaner::maybeSendMonthlyReport();
             $this->unlock();
-
             $this->respond(200, [
                 'success' => true,
+                'health_report_sent' => $reportSent,
                 'fix_queries' => count($result['fix']),
                 'optimize_queries' => count($result['optimize']),
                 'cart_orphans_rows' => $result['cart_orphans'] ? array_sum(array_column($result['cart_orphans']['logs'], 'count')) : null,

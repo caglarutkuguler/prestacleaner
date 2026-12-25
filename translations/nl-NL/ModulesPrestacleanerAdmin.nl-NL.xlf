@@ -470,6 +470,50 @@
         <source>%d order(s) permanently deleted.</source>
         <target>%d bestelling(en) definitief verwijderd.</target>
       </trans-unit>
+      <trans-unit id="80c60698c317433cebeeb041c2712021">
+        <source>This is the first report.</source>
+        <target>Dit is het eerste rapport.</target>
+      </trans-unit>
+      <trans-unit id="3a6d3509d52fe055d43faf755eacbcf8">
+        <source>No change since the last report.</source>
+        <target>Geen wijziging sinds het vorige rapport.</target>
+      </trans-unit>
+      <trans-unit id="e8a62714ffcd638339efa6b790cc4d61">
+        <source>%1$s points since the last report (%2$d).</source>
+        <target>%1$s punten sinds het vorige rapport (vorige score: %2$d).</target>
+      </trans-unit>
+      <trans-unit id="cda83437aeceb29d7ee3412909b1b6fa">
+        <source>Store health report: %1$d/100 - %2$s</source>
+        <target>Gezondheidsrapport van de winkel: %1$d/100 - %2$s</target>
+      </trans-unit>
+      <trans-unit id="46b4f0ea7abb2f00a7977316ddcbaa9c">
+        <source>The address for the health report is not a valid e-mail address. Nothing was saved.</source>
+        <target>Het adres voor het gezondheidsrapport is geen geldig e-mailadres. Er is niets opgeslagen.</target>
+      </trans-unit>
+      <trans-unit id="aa52fd129c61f5f23d932c8d3a21b567">
+        <source>The test report was sent to %s.</source>
+        <target>Het testrapport is verzonden naar %s.</target>
+      </trans-unit>
+      <trans-unit id="9c7eb7afe1fb68af5abd432b64561f81">
+        <source>The test report could not be sent. Check the e-mail settings of the shop (Advanced Parameters &gt; E-mail) and the address below.</source>
+        <target>Het testrapport kon niet worden verzonden. Controleer de e-mailinstellingen van de winkel (Geavanceerde parameters &gt; E-mail) en het onderstaande adres.</target>
+      </trans-unit>
+      <trans-unit id="549e34375128a64832f16bf951187cfe">
+        <source>E-mail me the store health score once a month</source>
+        <target>Stuur mij de gezondheidsscore van de winkel één keer per maand per e-mail</target>
+      </trans-unit>
+      <trans-unit id="6893c4045c12606db7009addba3fdda0">
+        <source>Send the health report to</source>
+        <target>Gezondheidsrapport verzenden naar</target>
+      </trans-unit>
+      <trans-unit id="9c60a8c21ea45ed8027897850d98f234">
+        <source>Empty = the e-mail address of the shop. The report holds the score, the change since the last report and what was found. It only reads the database and never deletes anything; it is sent even when scheduled cleaning is off. It leaves with the first cron call or back-office visit of a month. Last report:</source>
+        <target>Leeg = het e-mailadres van de winkel. Het rapport bevat de score, de wijziging sinds het vorige rapport en wat er is gevonden. Het leest alleen de database en verwijdert nooit iets; het wordt ook verzonden wanneer het geplande opschonen uit staat. Het wordt verstuurd bij de eerste cron-aanroep of het eerste backofficebezoek van een maand. Laatste rapport:</target>
+      </trans-unit>
+      <trans-unit id="e9ba0697cef6f89f36fec0a085080f1a">
+        <source>Send a test health report now</source>
+        <target>Nu een testgezondheidsrapport verzenden</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -1,0 +1,11 @@
+{shop_name} - Mağaza sağlık raporu
+
+Puan: {score}/100 - {label}
+{change}
+
+Bulunanlar:
+{reasons_txt}
+
+Bu rapor veritabanınızı yalnızca okur; rapor hiçbir şeyi değiştirmedi. Bir bulguyu gidermek için arka ofiste Modüller > Database Cleaner sayfasını açın.
+
+Bu e-postayı ayda bir alırsınız, çünkü Database Cleaner içinde aylık sağlık raporu açık. Oradan istediğiniz zaman kapatabilirsiniz.
