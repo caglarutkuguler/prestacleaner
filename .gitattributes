@@ -37,3 +37,4 @@ phpunit.xml.dist        export-ignore
 # index.php. CHANGELOG.md bilincli olarak pakette KALIR — Addons
 # paketlerinde adet oldugu gibi, ve surum dizesini tasiyan uc kaynaktan
 # biri oldugu icin (MEG-262 Kapi 1).
+TEST_CHECKLIST.md export-ignore
